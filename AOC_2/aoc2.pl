@@ -2,6 +2,8 @@
 use strict;
 use warnings;
 
+#use diagnostics;
+
 use Path::Tiny; # Filepath utility.
 use autodie;    # some sort of error handling close.
 use feature 'try';
@@ -11,15 +13,24 @@ my $file = $directory->child("example1.txt");
 
 # The template we iterate through "roygbvroygbvroygbv..."
 my @template = split(//,'roygbv');
-my $templateLength = length($template);
+my $templateLength = scalar(@template);
 my $templateIndex = 0;
 
 my $fileContents = $file->slurp_utf8();
 
 #Input text
 my @input = split(//, $fileContents);
-my $inputLength = length(@input);
+my $inputLength = scalar(@input);
 my $inputIndex = 0;
+@input = grep(!/\s/, @input); #excludes whitespace (and newline) characters.
+
+print join(", ",@template) . "\n";
+print $templateLength . "\n";
+print $templateIndex . "\n";
+
+print join(", ",@input) . "\n";
+print $inputLength . "\n";
+print $inputIndex . "\n";
 
 foreach my $in (@input) {
 	#for each character in my input text
