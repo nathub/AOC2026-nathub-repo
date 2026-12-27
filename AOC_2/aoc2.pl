@@ -32,11 +32,24 @@ print join(", ",@input) . "\n";
 print $inputLength . "\n";
 print $inputIndex . "\n";
 
+my $targetChar = null;
+my $templateChar = null;
 foreach my $in (@input) {
 	#for each character in my input text
 
 	#for each input character, we will loop the template per character and count
 	#we must remember to start on r, but not check r. 
 	#If r is the first input character, we should loop 5 more times to reach r before continuing
-	
+
+	$targetChar = @input[$inputIndex];
+
+	while($templateChar != ){
+		#Still figuring stuff out
+	}
+
+	if( ($inputIndex + 1) < $inputLength ) {
+		$inputIndex++;
+	}else{
+		break;
+	}
 }
