@@ -21,8 +21,6 @@ my $fileContents = $file->slurp_utf8();
 
 #Input text
 my @input = split(//, $fileContents);
-#my $inputLength = scalar(@input);
-my $inputIndex = 0;
 @input = grep(!/\s/, @input); #excludes whitespace (and newline) characters.
 
 print join(", ",@template) . "\n";
@@ -30,8 +28,6 @@ print $templateLength . "\n";
 print $templateIndex . "\n";
 
 print join(", ",@input) . "\n";
-#print $inputLength . "\n";
-#print $inputIndex . "\n";
 
 my $distance_travelled = 0;
 foreach my $in (@input) {
@@ -43,5 +39,5 @@ foreach my $in (@input) {
 		say "Current template: @template[$templateIndex] ${templateIndex} , Current Input: ${in}, Current distance: ${distance_travelled}."
 	} while ($in ne @template[$templateIndex]);
 
-
 }
+#Final printed line shows final distance travelled.
