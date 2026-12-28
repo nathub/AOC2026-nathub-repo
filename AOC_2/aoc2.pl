@@ -41,6 +41,9 @@ foreach my $in (@input) {
 	#we must remember to start on r, but not check r. 
 	#If r is the first input character, we should loop 5 more times to reach r before continuing
 
+
+	# try do while loop to initiate first, even if letters match
+	# do loop while letters don't match.
 	$targetChar = @input[$inputIndex];
 
 	while($templateChar != ){
